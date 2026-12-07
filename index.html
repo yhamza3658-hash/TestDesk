@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18202e">
+  <title>TestDesk | Product Testing Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-logo">✓</div><div><strong>TestDesk</strong><small>Product testing</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-page="issues"><span class="nav-icon">▤</span> Bug reports <span class="nav-count" id="navIssueCount">0</span></button>
+        <button class="nav-link" data-page="tests"><span class="nav-icon">☑</span> Test cases</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><div class="tip-icon">✳</div><strong>Built for better testing</strong><p>Keep track of bugs, review fixes and check new releases in one place.</p></div>
+        <div class="sidebar-footer"><div class="avatar">HY</div><div><strong>My workspace</strong><small>Local browser data</small></div><span class="status-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb">Overview</b></span><div class="topbar-right"><span class="local-label"><span class="online-dot"></span> Saved locally</span><button class="btn btn-dark btn-small" id="newIssueTop">+ New bug report</button></div></header>
+      <div class="content">
+        <div class="demo-note"><span class="demo-badge">DEMO WORKSPACE</span> These are example bug reports and test cases, not findings from a real product. Add your own to try it out.</div>
+        <section class="page active" id="page-overview">
+          <div class="page-heading"><div><div class="eyebrow">PRODUCT QUALITY</div><h1>Testing overview</h1><p>A simple place to organise issues and keep track of your test cases.</p></div><button class="btn btn-primary" id="newIssueOverview">+ Report a bug</button></div>
+          <div class="stats">
+            <div class="stat-card"><div class="stat-heading">Total bug reports <span class="stat-symbol lavender">▤</span></div><div class="stat-number" id="totalIssues">0</div><div class="stat-bottom">Recorded in your workspace</div></div>
+            <div class="stat-card"><div class="stat-heading">Open issues <span class="stat-symbol peach">!</span></div><div class="stat-number" id="openIssues">0</div><div class="stat-bottom">Still need attention</div></div>
+            <div class="stat-card"><div class="stat-heading">Tests passed <span class="stat-symbol mint">✓</span></div><div class="stat-number" id="passedTests">0</div><div class="stat-bottom" id="testCountCaption">Across 0 test cases</div></div>
+            <div class="stat-card"><div class="stat-heading">Pass rate <span class="stat-symbol blue">↗</span></div><div class="stat-number" id="passRate">0%</div><div class="stat-bottom">Based on completed tests</div></div>
+          </div>
+          <div class="overview-grid">
+            <div class="panel"><div class="panel-top"><div><h2>Recent bug reports</h2><p>A quick look at the latest issues</p></div><button class="text-action" id="seeIssues">View all →</button></div><div id="recentIssues"></div></div>
+            <div class="panel"><div class="panel-top"><div><h2>Testing progress</h2><p>Results from your test checklist</p></div></div><div class="progress-body"><div class="ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><span>passed</span></div></div></div><div class="progress-legend"><div><span class="legend-dot success"></span> Passed <strong id="legendPassed">0</strong></div><div><span class="legend-dot danger"></span> Failed <strong id="legendFailed">0</strong></div><div><span class="legend-dot neutral"></span> Not tested <strong id="legendPending">0</strong></div></div><button class="btn btn-outline full" id="viewTests">Open test cases →</button></div></div>
+          </div>
+          <div class="helper-note"><span>💡</span><div><strong>How to use this workspace</strong><p>Start with a test case, record any problem as a bug report, and update its status after checking a fix. Everything stays saved in your browser.</p></div></div>
+        </section>
+
+        <section class="page" id="page-issues">
+          <div class="page-heading"><div><div class="eyebrow">ISSUE TRACKING</div><h1>Bug reports</h1><p>Write down problems clearly so they are easy to reproduce and fix.</p></div><div class="heading-buttons"><button class="btn btn-outline" id="exportCsv">↓ Export CSV</button><button class="btn btn-primary" id="newIssuePage">+ New bug report</button></div></div>
+          <div class="panel list-panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="issueSearch" type="search" placeholder="Search bugs, pages or steps..." aria-label="Search bug reports"></label><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option value="Open">Open</option><option value="In progress">In progress</option><option value="Resolved">Resolved</option></select><select id="priorityFilter" aria-label="Filter by priority"><option value="All">All priorities</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div><div class="list-meta" id="issueListCount"></div><div id="issueList"></div></div>
+        </section>
+
+        <section class="page" id="page-tests">
+          <div class="page-heading"><div><div class="eyebrow">TEST CHECKLIST</div><h1>Test cases</h1><p>Check important user flows and mark each one as passed or failed.</p></div><button class="btn btn-primary" id="newTestButton">+ Add test case</button></div>
+          <div class="test-summary"><span class="test-summary-icon">☑</span><div><strong id="testSummaryText">0 of 0 tests passed</strong><p>Click Pass or Fail below to update the results.</p></div><div class="test-summary-bar"><div id="testSummaryFill"></div></div></div>
+          <div class="panel list-panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="testSearch" type="search" placeholder="Search test cases..." aria-label="Search test cases"></label><select id="testStatusFilter" aria-label="Filter test cases"><option value="All">All results</option><option value="Passed">Passed</option><option value="Failed">Failed</option><option value="Not tested">Not tested</option></select></div><div class="list-meta" id="testListCount"></div><div id="testList"></div></div>
+        </section>
+        <footer>TestDesk · A small JavaScript portfolio project · Data is stored on this device</footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="issueDialog" class="form-dialog"><form id="issueForm"><div class="dialog-header"><div><div class="eyebrow">ISSUE REPORT</div><h2 id="issueDialogTitle">Report a bug</h2></div><button type="button" class="close-button" data-close="issueDialog" aria-label="Close">×</button></div><div class="dialog-body"><input type="hidden" id="issueId"><label>Short title <span>*</span><input id="bugTitle" type="text" placeholder="e.g. Save button does not respond" maxlength="100" required></label><div class="form-row"><label>Page / feature <span>*</span><input id="bugArea" type="text" placeholder="e.g. Website editor" maxlength="70" required></label><label>Priority<select id="bugPriority"><option>Medium</option><option>Low</option><option>High</option></select></label></div><label>Status<select id="bugStatus"><option>Open</option><option>In progress</option><option>Resolved</option></select></label><label>Steps to reproduce <span>*</span><textarea id="bugSteps" rows="3" placeholder="1. Open the editor&#10;2. Change a field&#10;3. Click Save" required></textarea></label><div class="form-row"><label>Expected result<input id="bugExpected" type="text" placeholder="Changes should be saved" maxlength="180"></label><label>Actual result<input id="bugActual" type="text" placeholder="Nothing happens" maxlength="180"></label></div></div><div class="dialog-footer"><button type="button" class="btn btn-outline" data-close="issueDialog">Cancel</button><button type="submit" class="btn btn-primary">Save bug report</button></div></form></dialog>
+
+  <dialog id="testDialog" class="form-dialog"><form id="testForm"><div class="dialog-header"><div><div class="eyebrow">CHECKLIST ITEM</div><h2>Add test case</h2></div><button type="button" class="close-button" data-close="testDialog" aria-label="Close">×</button></div><div class="dialog-body"><label>What do you want to test? <span>*</span><input type="text" id="newTestTitle" maxlength="120" placeholder="e.g. A user can create a new page" required></label><label>Feature / area <span>*</span><input type="text" id="newTestArea" maxlength="70" placeholder="e.g. Dashboard" required></label></div><div class="dialog-footer"><button type="button" class="btn btn-outline" data-close="testDialog">Cancel</button><button class="btn btn-primary" type="submit">Add test case</button></div></form></dialog>
+
+  <dialog id="detailsDialog" class="form-dialog details-dialog"><div class="dialog-header"><div><div class="eyebrow">BUG DETAILS</div><h2>Report details</h2></div><button type="button" class="close-button" data-close="detailsDialog" aria-label="Close">×</button></div><div class="dialog-body" id="detailsContent"></div><div class="dialog-footer"><button type="button" class="btn btn-outline" data-close="detailsDialog">Close</button><button type="button" class="btn btn-primary" id="editFromDetails">Edit report</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
