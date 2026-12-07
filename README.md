@@ -46,7 +46,3 @@ A small browser-based dashboard for keeping track of bug reports and test cases.
 ## Limitations
 
 This is a simple personal project, not a production tool. Data lives only in the same browser on the same device; it is not shared between users. There is no login, backend, or automatic testing. The initial data consists of demonstration examples. If you clear browser storage, you lose the reports you entered.
-
-## Portfolio / interview note
-
-Be prepared to demonstrate creating a report, editing it, filtering it, marking a test result, refreshing the page, and exporting a CSV. Be accurate about which parts you wrote, modified, and tested, including any AI assistance if asked.
